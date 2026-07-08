@@ -1,0 +1,423 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Services — AmigosEMS{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<div class="page-header">
+    <div>
+        <h1>Comprehensive HR Solutions</h1>
+        <p class="subtitle">Streamline your workforce management with our cutting‑edge employee management system designed for modern businesses.</p>
+    </div>
+</div>
+
+<!-- Services Grid -->
+<div class="services-grid">
+    <!-- Card 1 -->
+    <div class="service-card glass-card card-accent-1">
+        <div class="service-icon">👥</div>
+        <h3>Employee Management</h3>
+        <p>Centralized platform to manage your entire workforce efficiently with real‑time updates and comprehensive profiles.</p>
+        <ul class="service-features">
+            <li>Complete employee profiles</li>
+            <li>Role‑based access control</li>
+            <li>Performance tracking</li>
+            <li>Document management</li>
+        </ul>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="service-card glass-card card-accent-2">
+        <div class="service-icon">📊</div>
+        <h3>HR Record Maintenance</h3>
+        <p>Secure, organized, and accessible employee records at your fingertips with automated compliance and data protection.</p>
+        <ul class="service-features">
+            <li>Digital record keeping</li>
+            <li>Compliance management</li>
+            <li>Audit trail tracking</li>
+            <li>Data encryption &amp; security</li>
+        </ul>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="service-card glass-card card-accent-3">
+        <div class="service-icon">💰</div>
+        <h3>Payroll Management</h3>
+        <p>Automated payroll processing with accurate calculations, tax compliance, and seamless payment integration.</p>
+        <ul class="service-features">
+            <li>Automated salary calculation</li>
+            <li>Tax deduction management</li>
+            <li>Direct deposit integration</li>
+            <li>Payslip generation</li>
+        </ul>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="service-card glass-card card-accent-1">
+        <div class="service-icon">📈</div>
+        <h3>Advanced Analytics &amp; Reporting</h3>
+        <p>Data‑driven insights with customizable reports and real‑time dashboards for informed decision‑making.</p>
+        <ul class="service-features">
+            <li>Department‑wise analytics</li>
+            <li>Custom report builder</li>
+            <li>Real‑time dashboards</li>
+            <li>Export to multiple formats</li>
+        </ul>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="service-card glass-card card-accent-2">
+        <div class="service-icon">📅</div>
+        <h3>Attendance &amp; Leave Management</h3>
+        <p>Streamlined time tracking and leave management with automated approvals and calendar integration.</p>
+        <ul class="service-features">
+            <li>Biometric integration</li>
+            <li>Leave request workflow</li>
+            <li>Shift scheduling</li>
+            <li>Overtime tracking</li>
+        </ul>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="service-card glass-card card-accent-3">
+        <div class="service-icon">🎯</div>
+        <h3>Performance Evaluation</h3>
+        <p>Comprehensive performance management system with goal setting, reviews, and continuous feedback mechanisms.</p>
+        <ul class="service-features">
+            <li>Goal setting &amp; tracking</li>
+            <li>360‑degree feedback</li>
+            <li>Performance reviews</li>
+            <li>Skills assessment</li>
+        </ul>
+    </div>
+
+    <!-- Card 7 -->
+    <div class="service-card glass-card card-accent-1">
+        <div class="service-icon">📚</div>
+        <h3>Training &amp; Development</h3>
+        <p>Empower your workforce with integrated learning management and career development planning tools.</p>
+        <ul class="service-features">
+            <li>Course management</li>
+            <li>Certification tracking</li>
+            <li>Career path planning</li>
+            <li>Skills gap analysis</li>
+        </ul>
+    </div>
+
+    <!-- Card 8 -->
+    <div class="service-card glass-card card-accent-2">
+        <div class="service-icon">🔔</div>
+        <h3>Employee Self‑Service Portal</h3>
+        <p>Empower employees with self‑service access to their information, requests, and company resources.</p>
+        <ul class="service-features">
+            <li>Personal information updates</li>
+            <li>Leave applications</li>
+            <li>Document downloads</li>
+            <li>Mobile app access</li>
+        </ul>
+    </div>
+
+    <!-- Card 9 -->
+    <div class="service-card glass-card card-accent-3">
+        <div class="service-icon">🤝</div>
+        <h3>Recruitment &amp; Onboarding</h3>
+        <p>Streamline hiring process from job posting to seamless onboarding with automated workflows.</p>
+        <ul class="service-features">
+            <li>Applicant tracking system</li>
+            <li>Interview scheduling</li>
+            <li>Digital onboarding</li>
+            <li>New hire checklists</li>
+        </ul>
+    </div>
+</div>
+
+<!-- ===== RESTYLED CTA ===== -->
+<div class="cta-wrapper">
+    <div class="cta-glow"></div>
+    <div class="cta-content">
+        <h2>Ready to Transform Your HR Operations?</h2>
+        <p>Join hundreds of companies already optimizing their workforce management.</p>
+        <div class="cta-buttons">
+            <a href="{% url 'employees:contact' %}" class="btn btn-primary btn-lg">Get Started Today</a>
+            <a href="{% url 'employees:dashboard' %}" class="btn btn-outline btn-lg">Explore Dashboard</a>
+        </div>
+    </div>
+</div>
+
+<!-- ===== PAGE-SPECIFIC STYLES ===== -->
+<style>
+    /* ----- Page Header ----- */
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+    .page-header h1 {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.8rem;
+        letter-spacing: -0.02em;
+        background: linear-gradient(120deg, #fff 30%, var(--teal) 80%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        margin: 0;
+    }
+    .page-header .subtitle {
+        color: var(--text-mid);
+        font-size: 0.95rem;
+        margin-top: 0.25rem;
+        max-width: 700px;
+    }
+
+    /* ----- Services Grid ----- */
+    .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .service-card {
+        padding: 1.5rem;
+        background: var(--glass);
+        border: 1px solid var(--border-hair);
+        border-radius: var(--radius-md);
+        backdrop-filter: blur(12px);
+        transition: all 0.25s ease;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+    .service-card:hover {
+        background: var(--glass-strong);
+        transform: translateY(-4px);
+        box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+    }
+    .service-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        border-radius: var(--radius-md) var(--radius-md) 0 0;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+    .service-card:hover::before {
+        opacity: 1;
+    }
+    .card-accent-1::before {
+        background: linear-gradient(90deg, var(--indigo), #7c3aed);
+    }
+    .card-accent-2::before {
+        background: linear-gradient(90deg, #059669, var(--teal));
+    }
+    .card-accent-3::before {
+        background: linear-gradient(90deg, #2563eb, #3b82f6);
+    }
+
+    .service-icon {
+        width: 64px;
+        height: 64px;
+        background: var(--glass);
+        border: 1px solid var(--border-hair);
+        border-radius: var(--radius-sm);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+        flex-shrink: 0;
+        transition: all 0.3s ease;
+    }
+    .service-card:hover .service-icon {
+        background: var(--glass-strong);
+        transform: scale(1.05);
+    }
+
+    .service-card h3 {
+        font-family: var(--font-display);
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: var(--text-hi);
+        margin-bottom: 0.5rem;
+    }
+    .service-card p {
+        color: var(--text-mid);
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin-bottom: 1rem;
+        flex: 1;
+    }
+    .service-features {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    .service-features li {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--text-mid);
+        font-size: 0.9rem;
+        padding: 0.2rem 0;
+        border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .service-features li:last-child {
+        border-bottom: none;
+    }
+    .service-features li::before {
+        content: '✓';
+        color: var(--teal);
+        font-weight: 700;
+        font-size: 0.9rem;
+        opacity: 0.8;
+    }
+
+    /* ----- Restyled CTA ----- */
+    .cta-wrapper {
+        position: relative;
+        margin-top: 2rem;
+        padding: 3rem 2rem;
+        border-radius: var(--radius-lg);
+        background: var(--glass);
+        backdrop-filter: blur(18px);
+        border: 1px solid var(--border-hair);
+        overflow: hidden;
+        text-align: center;
+        transition: all 0.3s ease;
+    }
+    .cta-wrapper:hover {
+        background: var(--glass-strong);
+        border-color: rgba(255,255,255,0.15);
+        transform: translateY(-2px);
+        box-shadow: 0 16px 48px rgba(0,0,0,0.4);
+    }
+
+    .cta-glow {
+        position: absolute;
+        top: -40%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 70%);
+        border-radius: 50%;
+        pointer-events: none;
+        filter: blur(60px);
+        animation: pulseGlow 4s ease-in-out infinite alternate;
+    }
+    @keyframes pulseGlow {
+        0% { opacity: 0.5; transform: translateX(-50%) scale(1); }
+        100% { opacity: 1; transform: translateX(-50%) scale(1.1); }
+    }
+
+    .cta-content {
+        position: relative;
+        z-index: 1;
+    }
+    .cta-content h2 {
+        font-family: var(--font-display);
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: var(--text-hi);
+        margin-bottom: 0.75rem;
+        letter-spacing: -0.02em;
+    }
+    .cta-content p {
+        font-size: 1.1rem;
+        color: var(--text-mid);
+        max-width: 600px;
+        margin: 0 auto 1.8rem;
+    }
+    .cta-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    /* ----- Buttons (reuse or define) ----- */
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.7rem 1.6rem;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        border: 1px solid var(--border-hair);
+        background: var(--glass);
+        color: var(--text-hi);
+        transition: all 0.25s ease;
+        text-decoration: none;
+        cursor: pointer;
+    }
+    .btn:hover {
+        background: var(--glass-strong);
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    }
+    .btn-primary {
+        background: var(--indigo);
+        border-color: var(--indigo);
+        color: #fff;
+    }
+    .btn-primary:hover {
+        background: #4f52e3;
+        border-color: #4f52e3;
+    }
+    .btn-outline {
+        background: transparent;
+        border-color: var(--border-hair);
+    }
+    .btn-outline:hover {
+        background: var(--glass-strong);
+        border-color: rgba(255,255,255,0.3);
+    }
+    .btn-lg {
+        padding: 0.9rem 2.2rem;
+        font-size: 1.05rem;
+    }
+
+    /* ----- Responsive ----- */
+    @media (max-width: 768px) {
+        .services-grid {
+            grid-template-columns: 1fr;
+        }
+        .cta-buttons {
+            flex-direction: column;
+            align-items: center;
+        }
+        .cta-buttons .btn {
+            width: 100%;
+            max-width: 280px;
+            justify-content: center;
+        }
+    }
+    @media (max-width: 576px) {
+        .page-header h1 {
+            font-size: 1.5rem;
+        }
+        .service-card {
+            padding: 1.25rem;
+        }
+        .cta-wrapper {
+            padding: 2rem 1.25rem;
+        }
+        .cta-content h2 {
+            font-size: 1.6rem;
+        }
+    }
+</style>
+
+{% endblock %}

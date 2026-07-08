@@ -1,0 +1,414 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Add Attendance — AmigosEMS{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<div class="page-header">
+    <div>
+        <h1>Add Attendance Record</h1>
+        <p class="subtitle">Record employee attendance</p>
+    </div>
+    <div class="page-actions">
+        <span class="status-badge">
+            <span class="status-dot"></span>
+            Active Form
+        </span>
+    </div>
+</div>
+
+<!-- Error Alert -->
+{% if form.errors %}
+<div class="alert-card">
+    <div class="alert-icon-wrapper">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+    </div>
+    <div class="alert-content">
+        <h4 class="alert-title">Please correct the following errors:</h4>
+        <ul class="error-list">
+            {% for field, errors in form.errors.items %}
+                {% for error in errors %}
+                    <li><strong>{{ field|title }}:</strong> {{ error }}</li>
+                {% endfor %}
+            {% endfor %}
+        </ul>
+    </div>
+    <button class="alert-close" onclick="this.parentElement.style.display='none'">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+    </button>
+</div>
+{% endif %}
+
+<!-- Form Card -->
+<div class="glass-form-card">
+    <form method="post" class="modern-form">
+        {% csrf_token %}
+
+        <div class="form-grid">
+            {% for field in form %}
+            <div class="form-field">
+                <label class="form-label" for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                    {% if field.field.required %}
+                    <span class="required-asterisk">*</span>
+                    {% endif %}
+                </label>
+                <div class="input-group">
+                    {{ field }}
+                </div>
+                {% if field.errors %}
+                <div class="field-error">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                        <path d="M7 13A6 6 0 1 0 7 1a6 6 0 0 0 0 12zM7 4v3m0 3h.01" stroke="#ef4444" stroke-width="1.5"/>
+                    </svg>
+                    {{ field.errors.0 }}
+                </div>
+                {% endif %}
+                {% if field.help_text %}
+                <div class="help-text">{{ field.help_text }}</div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="form-actions">
+            <button type="reset" class="btn btn-outline">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M2.5 2v6h6M21.5 22v-6h-6"/>
+                    <path d="M22 11.5A10 10 0 0 0 3.2 7.2M2 12.5a10 10 0 0 0 18.8 4.2"/>
+                </svg>
+                Reset
+            </button>
+            <a href="{% url 'attendance_list' %}" class="btn btn-outline">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                Cancel
+            </a>
+            <button type="submit" class="btn btn-primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2">
+                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                    <polyline points="17 21 17 13 7 13 7 21"/>
+                    <polyline points="7 3 7 8 15 8"/>
+                </svg>
+                Save Attendance
+            </button>
+        </div>
+    </form>
+</div>
+
+<style>
+    /* ===== Page Header ===== */
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+    .page-header h1 {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.8rem;
+        letter-spacing: -0.02em;
+        background: linear-gradient(120deg, #ffffff 30%, var(--teal) 80%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        margin: 0;
+    }
+    .page-header .subtitle {
+        color: #ffffff;
+        font-size: 0.95rem;
+        margin-top: 0.25rem;
+        max-width: 600px;
+        opacity: 1;
+    }
+    .status-badge {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.4rem 1rem;
+        background: var(--glass-strong);
+        border: 1px solid var(--border-hair);
+        border-radius: 999px;
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: #ffffff;
+        white-space: nowrap;
+    }
+    .status-dot {
+        width: 8px;
+        height: 8px;
+        background: var(--teal);
+        border-radius: 50%;
+        display: inline-block;
+        animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.5; transform: scale(0.9); }
+    }
+
+    /* ===== Alert Card ===== */
+    .alert-card {
+        display: flex;
+        gap: 1rem;
+        padding: 1.25rem 1.5rem;
+        background: rgba(239,68,68,0.08);
+        border: 1px solid rgba(239,68,68,0.25);
+        border-radius: var(--radius-md);
+        margin-bottom: 1.5rem;
+        align-items: flex-start;
+    }
+    .alert-icon-wrapper {
+        width: 40px;
+        height: 40px;
+        background: rgba(239,68,68,0.15);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fca5a5;
+        flex-shrink: 0;
+    }
+    .alert-content {
+        flex: 1;
+    }
+    .alert-title {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #fca5a5;
+        margin: 0 0 0.5rem 0;
+    }
+    .error-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    .error-list li {
+        padding: 0.2rem 0;
+        color: #ffffff;
+        font-size: 0.9rem;
+    }
+    .error-list li strong {
+        color: #fca5a5;
+    }
+    .alert-close {
+        background: rgba(239,68,68,0.1);
+        border: none;
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        color: #fca5a5;
+        transition: 0.2s;
+        flex-shrink: 0;
+    }
+    .alert-close:hover {
+        background: rgba(239,68,68,0.2);
+    }
+
+    /* ===== Form Card (glass) ===== */
+    .glass-form-card {
+        background: var(--glass);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid var(--border-hair);
+        border-radius: var(--radius-lg);
+        padding: 2.5rem;
+        box-shadow: 0 20px 50px rgba(0,0,0,.35);
+    }
+
+    /* ===== Form Grid ===== */
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+    }
+    .form-field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+    }
+    .form-label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #ffffff;
+        letter-spacing: 0.3px;
+        text-transform: uppercase;
+        opacity: 1;
+    }
+    .required-asterisk {
+        color: #ef4444;
+        margin-left: 0.2rem;
+    }
+
+    /* Inputs */
+    .input-group input,
+    .input-group select,
+    .input-group textarea {
+        width: 100%;
+        padding: 0.7rem 1rem;
+        background: var(--glass-strong);
+        border: 1px solid var(--border-hair);
+        border-radius: var(--radius-sm);
+        color: #ffffff;
+        font-size: 0.95rem;
+        font-family: var(--font-body);
+        transition: border-color 0.2s;
+        opacity: 1;
+    }
+    .input-group input:focus,
+    .input-group select:focus,
+    .input-group textarea:focus {
+        outline: none;
+        border-color: var(--teal);
+        box-shadow: 0 0 0 3px rgba(45,212,191,0.15);
+    }
+    .input-group input::placeholder,
+    .input-group textarea::placeholder {
+        color: rgba(255,255,255,0.6);
+    }
+    .input-group textarea {
+        min-height: 100px;
+        resize: vertical;
+    }
+    .input-group select {
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23ffffff' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 1rem center;
+        color: #ffffff;
+    }
+    .input-group select option {
+        background: var(--base-1);
+        color: #ffffff;
+    }
+    /* Date input styling */
+    .input-group input[type="date"],
+    .input-group input[type="time"],
+    .input-group input[type="datetime-local"] {
+        color-scheme: dark;
+        color: #ffffff;
+    }
+    .input-group input[type="date"]::-webkit-calendar-picker-indicator,
+    .input-group input[type="time"]::-webkit-calendar-picker-indicator,
+    .input-group input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+        filter: invert(1);
+        cursor: pointer;
+    }
+
+    /* ===== Field Errors ===== */
+    .field-error {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-size: 0.8rem;
+        color: #fca5a5;
+        padding: 0.3rem 0.6rem;
+        background: rgba(239,68,68,0.1);
+        border-radius: 6px;
+        border-left: 3px solid #ef4444;
+    }
+    .help-text {
+        font-size: 0.75rem;
+        color: #ffffff;
+        opacity: 0.7;
+        margin-top: 0.1rem;
+    }
+
+    /* ===== Form Actions ===== */
+    .form-actions {
+        display: flex;
+        gap: 1rem;
+        justify-content: flex-end;
+        padding-top: 1.5rem;
+        margin-top: 2rem;
+        border-top: 1px solid var(--border-hair);
+        flex-wrap: wrap;
+    }
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.6rem 1.5rem;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        border: 1px solid var(--border-hair);
+        background: var(--glass);
+        color: #ffffff;
+        transition: all 0.2s;
+        text-decoration: none;
+        cursor: pointer;
+    }
+    .btn:hover {
+        background: var(--glass-strong);
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+        color: #ffffff;
+    }
+    .btn-primary {
+        background: var(--indigo);
+        border-color: var(--indigo);
+        color: #000000;
+    }
+    .btn-primary:hover {
+        background: #4f52e3;
+        border-color: #4f52e3;
+        color: #000000;
+    }
+    .btn-outline {
+        background: transparent;
+        border-color: var(--border-hair);
+        color: #ffffff;
+    }
+    .btn-outline:hover {
+        background: var(--glass-strong);
+        border-color: rgba(255,255,255,0.2);
+        color: #ffffff;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+        .glass-form-card {
+            padding: 1.5rem;
+        }
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+        .form-actions {
+            flex-direction: column-reverse;
+        }
+        .btn {
+            width: 100%;
+            justify-content: center;
+        }
+        .page-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        .alert-card {
+            flex-direction: column;
+        }
+        .alert-close {
+            align-self: flex-end;
+        }
+    }
+</style>
+
+{% endblock %}

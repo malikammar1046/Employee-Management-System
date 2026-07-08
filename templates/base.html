@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}AmigosEMS{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===== TOKENS ===== */
+        :root {
+            --base-0: #0A0D14;
+            --base-1: #12161F;
+            --base-2: #1A2030;
+            --glass: rgba(255,255,255,.05);
+            --glass-strong: rgba(255,255,255,.09);
+            --border-hair: rgba(255,255,255,.10);
+
+            --indigo: #6366F1;
+            --indigo-soft: rgba(99,102,241,.18);
+            --teal: #2DD4BF;
+            --amber: #F5B84B;
+
+            --text-hi: rgba(255,255,255,.94);
+            --text-mid: rgba(255,255,255,.68);
+            --text-low: rgba(255,255,255,.42);
+
+            --font-display: 'Sora', system-ui, sans-serif;
+            --font-body: 'Inter', system-ui, sans-serif;
+
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --radius-sm: 10px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        ::selection {
+            background: var(--indigo-soft);
+            color: #fff;
+        }
+
+        /* ===== BACKGROUND ===== */
+        body {
+            background:
+                radial-gradient(1200px 600px at 15% -10%, rgba(99,102,241,.14), transparent 60%),
+                radial-gradient(1000px 500px at 100% 10%, rgba(45,212,191,.10), transparent 55%),
+                linear-gradient(160deg, var(--base-0) 0%, var(--base-1) 45%, var(--base-0) 100%);
+            background-attachment: fixed;
+            color: var(--text-hi);
+            font-family: var(--font-body);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a { color: inherit; }
+        :focus-visible {
+            outline: 2px solid var(--teal);
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            height: 68px;
+            background: rgba(18,22,31,.72);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border-bottom: 1px solid var(--border-hair);
+            box-shadow: 0 1px 0 rgba(255,255,255,.02), 0 12px 32px rgba(0,0,0,.28);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .navbar-brand {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.15rem;
+            letter-spacing: .3px;
+            background: linear-gradient(120deg, #fff 30%, var(--teal) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-center {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: .25rem;
+            background: var(--glass);
+            border: 1px solid var(--border-hair);
+            padding: .3rem;
+            border-radius: 999px;
+        }
+
+        .nav-link {
+            color: var(--text-mid) !important;
+            font-size: .9rem;
+            font-weight: 500;
+            border-radius: 999px;
+            padding: .5rem 1.1rem !important;
+            transition: .2s ease;
+            position: relative;
+            text-decoration: none;
+        }
+        .nav-link:hover { color: var(--text-hi) !important; }
+        .nav-link.active {
+            background: var(--glass-strong);
+            color: #fff !important;
+        }
+        .nav-center .nav-link.active::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: -1px;
+            transform: translateX(-50%);
+            width: 18px;
+            height: 2px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, var(--indigo), var(--teal));
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: .85rem;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: .35rem .75rem .35rem .35rem;
+            border-radius: 999px;
+            background: var(--glass);
+            border: 1px solid var(--border-hair);
+            transition: .2s ease;
+        }
+        .user-info:hover { background: var(--glass-strong); }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--indigo), var(--teal));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 13px;
+            color: #0A0D14;
+        }
+        .user-details { display: flex; flex-direction: column; line-height: 1.2; }
+        .user-name { color: var(--text-hi); font-weight: 600; font-size: .85rem; white-space: nowrap; }
+        .user-role { color: var(--text-low); font-size: .72rem; font-weight: 500; letter-spacing: .3px; text-transform: uppercase; }
+
+        .logout-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: .5rem .9rem !important;
+            white-space: nowrap;
+            border: 1px solid var(--border-hair);
+            border-radius: 999px;
+        }
+        .logout-btn:hover {
+            background: rgba(244,90,90,.12) !important;
+            border-color: rgba(244,90,90,.3);
+            color: #fca5a5 !important;
+        }
+
+        /* ===== APP CONTAINER (sidebar, content, footer are siblings) ===== */
+        .app {
+            margin-top: 68px; /* offset fixed navbar */
+            min-height: calc(100vh - 68px);
+            position: relative;
+        }
+
+        /* ===== SIDEBAR (fixed, full height) ===== */
+        .sidebar {
+            width: 84px;
+            background: rgba(18,22,31,.55);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border-right: 1px solid var(--border-hair);
+            padding: 1.25rem .5rem;
+            position: fixed;
+            top: 68px;
+            bottom: 0;
+            left: 0;
+            overflow-y: auto;
+            transition: width .28s cubic-bezier(.4,0,.2,1);
+            z-index: 100;
+            scrollbar-width: thin;
+            scrollbar-color: var(--border-hair) transparent;
+        }
+        .sidebar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .sidebar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .sidebar::-webkit-scrollbar-thumb {
+            background: var(--border-hair);
+            border-radius: 4px;
+        }
+        .sidebar:hover { width: 232px; }
+
+        .sidebar-nav {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: .3rem;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: .85rem;
+            padding: .7rem .75rem;
+            border-radius: var(--radius-sm);
+            color: var(--text-mid);
+            text-decoration: none;
+            transition: .2s ease;
+            white-space: nowrap;
+            position: relative;
+        }
+        .sidebar-link svg {
+            flex-shrink: 0;
+            width: 19px;
+            height: 19px;
+        }
+        .sidebar-link span {
+            opacity: 0;
+            transition: opacity .2s ease .05s;
+            font-size: .88rem;
+            font-weight: 500;
+        }
+        .sidebar:hover .sidebar-link span { opacity: 1; }
+
+        .sidebar-link:hover,
+        .sidebar-link:focus {
+            background: var(--glass);
+            color: var(--text-hi);
+            outline: none;
+        }
+        .sidebar-link.active {
+            background: var(--indigo-soft);
+            color: #fff;
+        }
+        .sidebar-link.active::before {
+            content: "";
+            position: absolute;
+            left: -.5rem;
+            top: 12%;
+            bottom: 12%;
+            width: 3px;
+            border-radius: 3px;
+            background: linear-gradient(180deg, var(--indigo), var(--teal));
+        }
+
+        /* Tooltip for collapsed state – accessible for keyboard */
+        .sidebar:not(:hover) .sidebar-link[data-tooltip]:hover::after,
+        .sidebar:not(:hover) .sidebar-link[data-tooltip]:focus::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            left: calc(100% + 12px);
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--base-1);
+            color: var(--text-hi);
+            padding: .5rem .9rem;
+            border-radius: 8px;
+            white-space: nowrap;
+            font-size: .8rem;
+            font-weight: 500;
+            z-index: 1000;
+            pointer-events: none;
+            border: 1px solid var(--border-hair);
+            box-shadow: 0 8px 24px rgba(0,0,0,.4);
+            animation: fadeIn .15s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* ===== MAIN CONTENT & FOOTER (shifted by sidebar width) ===== */
+        .main-content {
+            margin-left: 84px;
+            padding: 2rem 2.25rem;
+            transition: margin-left .28s cubic-bezier(.4,0,.2,1);
+            min-height: calc(100vh - 68px - 140px); /* approximate footer height */
+        }
+        .sidebar:hover ~ .main-content {
+            margin-left: 232px;
+        }
+
+        .footer {
+            margin-left: 84px;
+            padding: 2.5rem 2.25rem 1.5rem;
+            background: rgba(18,22,31,.6);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border-top: 1px solid var(--border-hair);
+            color: var(--text-mid);
+            transition: margin-left .28s cubic-bezier(.4,0,.2,1);
+        }
+        .sidebar:hover ~ .footer {
+            margin-left: 232px;
+        }
+
+        /* ===== GLASS CARD ===== */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--border-hair);
+            color: var(--text-hi);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow:
+                0 20px 50px rgba(0,0,0,.35),
+                inset 0 1px 0 rgba(255,255,255,.06);
+        }
+        .glass-card h1,
+        .glass-card h2,
+        .glass-card h3 {
+            font-family: var(--font-display);
+            letter-spacing: -.01em;
+        }
+        .glass-card p,
+        .glass-card td,
+        .glass-card th,
+        .glass-card label {
+            color: var(--text-mid);
+        }
+
+        /* ===== FOOTER GRID ===== */
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 2rem;
+        }
+        .footer-col h5,
+        .footer-col h6 {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-hi);
+            margin-bottom: 1rem;
+            letter-spacing: .2px;
+        }
+        .footer-col p.footer-text {
+            font-size: .88rem;
+            line-height: 1.65;
+            color: var(--text-low);
+        }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: .6rem; }
+        .footer-col a {
+            color: var(--text-mid);
+            text-decoration: none;
+            font-size: .88rem;
+            transition: .2s ease;
+        }
+        .footer-col a:hover {
+            color: var(--teal);
+            padding-left: 3px;
+        }
+
+        .footer-bottom {
+            grid-column: 1 / -1;
+            margin-top: 1.75rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-hair);
+            text-align: center;
+            font-size: .82rem;
+            color: var(--text-low);
+        }
+        .copyright { margin: 0; }
+
+        .social-icons { margin-top: .8rem; }
+        .social-icons a {
+            margin: 0 .8rem;
+            font-size: 1.15rem;
+            color: var(--text-low);
+            text-decoration: none;
+        }
+        .social-icons a:hover { color: var(--teal); }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .footer-container { grid-template-columns: 1fr 1fr; }
+            .brand-col { grid-column: span 2; }
+            .nav-center {
+                position: static;
+                transform: none;
+                order: 2;
+                margin: 0 auto;
+            }
+            .navbar .container {
+                flex-wrap: wrap;
+                padding-top: .5rem;
+                padding-bottom: .5rem;
+                height: auto;
+            }
+            .navbar-brand { order: 1; }
+            .nav-right { order: 3; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-center {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                margin-top: .5rem;
+            }
+            .user-details { display: none; }
+            .user-info { padding: .35rem; }
+            .logout-btn .logout-text { display: none; }
+        }
+
+        @media (max-width: 576px) {
+            .footer-container { grid-template-columns: 1fr; text-align: center; }
+            .brand-col { grid-column: span 1; }
+            .nav-center .nav-link {
+                padding: .4rem .75rem !important;
+                font-size: .85rem;
+            }
+            .main-content {
+                padding: 1.25rem;
+                margin-left: 0; /* sidebar collapses on very small? Actually we keep it */
+            }
+            .footer { margin-left: 0; }
+            /* On tiny screens, consider hiding sidebar or making it collapsible, but we keep as is */
+            .sidebar { width: 0; padding: 0; overflow: hidden; border: none; }
+            .sidebar:hover { width: 84px; padding: 1.25rem .5rem; }
+            .main-content, .footer { margin-left: 0; }
+            .sidebar:hover ~ .main-content,
+            .sidebar:hover ~ .footer { margin-left: 84px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .sidebar,
+            .sidebar-link span,
+            .main-content,
+            .footer {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">AmigosHR</a>
+
+            <div class="nav-center">
+                <a class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}"
+                   href="{% url 'employees:dashboard' %}">Dashboard</a>
+                <a class="nav-link {% if request.resolver_match.url_name == 'services' %}active{% endif %}"
+                   href="{% url 'employees:services' %}">Services</a>
+                <a class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}"
+                   href="{% url 'employees:contact' %}">Contact</a>
+            </div>
+
+            <div class="nav-right">
+                {% if user.is_authenticated %}
+                    <div class="user-info">
+                        <div class="user-avatar">{{ user.username|first|upper }}</div>
+                        <div class="user-details">
+                            <div class="user-name">{{ user.username }}</div>
+                            <div class="user-role">{% if user.is_superuser %}Admin{% else %}User{% endif %}</div>
+                        </div>
+                    </div>
+                    <a class="nav-link logout-btn" href="{% url 'accounts:logout' %}">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="currentColor" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd" d="M10 12.5a.5.5 0 0 1-.5.5h-8a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h8a.5.5 0 0 1 .5.5v2a.5.5 0 0 0 1 0v-2A1.5 1.5 0 0 0 9.5 2h-8A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-2a.5.5 0 0 0-1 0v2z"/>
+                            <path fill-rule="evenodd" d="M15.854 8.354a.5.5 0 0 0 0-.708l-3-3a.5.5 0 0 0-.708.708L14.293 7.5H5.5a.5.5 0 0 0 0 1h8.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3z"/>
+                        </svg>
+                        <span class="logout-text">Logout</span>
+                    </a>
+                {% else %}
+                    <a class="nav-link" href="{% url 'accounts:login' %}">Login</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== APP CONTAINER (sidebar, content, footer as siblings) ===== -->
+    <div class="app">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" aria-label="Main navigation">
+            <ul class="sidebar-nav">
+                <li>
+                    <a class="sidebar-link" href="{% url 'employees:dashboard' %}" data-tooltip="Dashboard" aria-label="Dashboard">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1V10"/></svg>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="sidebar-link" href="{% url 'employees:employee_list' %}" data-tooltip="Employees" aria-label="Employees">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20c.7-3.6 3.4-5.7 6.5-5.7s5.8 2.1 6.5 5.7"/><circle cx="17" cy="8.5" r="2.4"/><path d="M16 14.6c2.6.3 4.5 2.2 5 5.4"/></svg>
+                        <span>Employees</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="sidebar-link" href="{% url 'employees:employee_create' %}" data-tooltip="Add Employee" aria-label="Add Employee">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20c.6-3.2 3-5.2 6-5.6"/><path d="M17 8v6M14 11h6"/></svg>
+                        <span>Add Employee</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="sidebar-link" href="{% url 'attendance_list' %}" data-tooltip="Attendance" aria-label="Attendance">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="4.5" width="17" height="16" rx="2.2"/><path d="M3.5 9.5h17M8 2.5v4M16 2.5v4"/><path d="M8 14l2.2 2.2L15 12"/></svg>
+                        <span>Attendance</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="sidebar-link" href="{% url 'payroll_list' %}" data-tooltip="Payroll" aria-label="Payroll">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="6" width="19" height="12.5" rx="2"/><path d="M2.5 10.5h19"/><circle cx="17" cy="14.5" r="1.6"/></svg>
+                        <span>Payroll</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="sidebar-link" href="{% url 'burnout_prediction' %}" data-tooltip="Burnout Prediction" aria-label="Burnout Prediction">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a6.5 6.5 0 00-4 11.6c.6.5 1 1.3 1 2.1V18h6v-1.3c0-.8.4-1.6 1-2.1A6.5 6.5 0 0012 3z"/><path d="M9.5 21h5M10.5 18h3"/></svg>
+                        <span>Burnout Prediction</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="sidebar-link" href="{% url 'announcement_list' %}" data-tooltip="Announcements" aria-label="Announcements">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11v2a2 2 0 002 2h1l4 4v-12l-4 4H5a2 2 0 00-2 2z"/><path d="M15 9a4 4 0 010 6M18 6a8 8 0 010 12"/></svg>
+                        <span>Announcements</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <div class="glass-card">
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div class="footer-container">
+
+                <div class="footer-col brand-col">
+                    <h5>AmigosEMS</h5>
+                    <p class="footer-text">
+                        Modern Employee Management System<br>
+                        Streamlining HR, Attendance &amp; Payroll
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h6>Quick Links</h6>
+                    <ul>
+                        <li><a href="{% url 'employees:dashboard' %}">Dashboard</a></li>
+                        <li><a href="{% url 'employees:employee_list' %}">Employees</a></li>
+                        <li><a href="{% url 'attendance_list' %}">Attendance</a></li>
+                        <li><a href="{% url 'payroll_list' %}">Payroll</a></li>
+                        <li><a href="{% url 'burnout_prediction' %}">Burnout Prediction</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h6>Support</h6>
+                    <ul>
+                        <li><a href="{% url 'employees:contact' %}">Contact Us</a></li>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-bottom">
+                    <p class="copyright">© {% now "Y" %} AmigosEMS. Designed by Ammar Arshad</p>
+                    <div class="social-icons">
+                        <a href="https://www.linkedin.com/in/ammar-arshad2/" aria-label="LinkedIn">↪</a>
+                        <a href="https://x.com/MHAMZAAHMED7" aria-label="Twitter">𝕏</a>
+                        <a href="https://github.com/malikammar1046" aria-label="GitHub">⌘</a>
+                    </div>
+                </div>
+
+            </div>
+        </footer>
+
+    </div><!-- /app -->
+
+</body>
+</html>

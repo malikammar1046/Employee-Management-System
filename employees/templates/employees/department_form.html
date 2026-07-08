@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Add Department{% endblock %}
+
+{% block content %}
+<div class="container mt-5" style="max-width: 500px;">
+    <h3>Add Department</h3>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-dark mt-3">Save</button>
+    </form>
+</div>
+{% endblock %}

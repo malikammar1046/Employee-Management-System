@@ -1,0 +1,404 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Employees — AmigosEMS{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<div class="page-header">
+    <div>
+        <h1>Employee Directory</h1>
+        <p class="subtitle">Manage and view all employee records in your organization</p>
+    </div>
+    <div class="page-actions">
+        <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" class="search-icon">
+                <path d="M7.333 12.667A5.333 5.333 0 1 0 7.333 2a5.333 5.333 0 0 0 0 10.667ZM14 14l-2.9-2.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <input type="text" placeholder="Search employees..." id="searchInput">
+        </div>
+        <a href="{% url 'employees:employee_create' %}" class="btn btn-primary">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                <path d="M9 3.75v10.5M3.75 9h10.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            Add Employee
+        </a>
+    </div>
+</div>
+
+<!-- Table -->
+<div class="glass-card table-card">
+    <div class="table-header-section">
+        <h3 class="table-title">All Employees</h3>
+        <div class="table-filters">
+            <button class="filter-btn active">All</button>
+            <button class="filter-btn">Active</button>
+            <button class="filter-btn">Inactive</button>
+        </div>
+    </div>
+
+    <div class="table-scroll-wrapper">
+        <table class="modern-table">
+            <thead>
+                <tr>
+                    <th>Employee</th>
+                    <th>Email</th>
+                    <th>Department</th>
+                    <th>Position</th>
+                    <th>Salary</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for emp in employees %}
+                <tr class="table-row" data-employee="{{ emp.name|lower }}">
+                    <td>
+                        <div class="employee-name-cell">
+                            <div class="employee-avatar">{{ emp.name|slice:":1"|upper }}</div>
+                            <div>
+                                <div class="employee-name">{{ emp.name }}</div>
+                                <div class="employee-id">#{{ emp.pk|stringformat:"04d" }}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="email-cell">{{ emp.email }}</td>
+                    <td><span class="department-badge">{{ emp.department }}</span></td>
+                    <td>{{ emp.designation }}</td>
+                    <td class="salary-cell">{{ emp.salary }}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <a href="{% url 'employees:employee_update' emp.pk %}" class="action-btn btn-edit" title="Edit">
+                                <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                                    <path d="M11.333 2a1.886 1.886 0 012.667 2.667L5 13.667l-3.667 1L2.333 11 11.333 2z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                Edit
+                            </a>
+                            <a href="{% url 'employees:employee_delete' emp.pk %}" class="action-btn btn-delete" title="Delete">
+                                <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                                    <path d="M2 4h12M5.333 4V2.667a1.333 1.333 0 011.334-1.334h2.666a1.333 1.333 0 011.334 1.334V4m2 0v9.333a1.333 1.333 0 01-1.334 1.334H4.667a1.333 1.333 0 01-1.334-1.334V4h9.334z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                Delete
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="empty-state">
+                        <div class="empty-content">
+                            <div class="empty-icon">📭</div>
+                            <h3>No employees found</h3>
+                            <p>Get started by adding your first employee to the system.</p>
+                            <a href="{% url 'employees:employee_create' %}" class="btn btn-primary">Add First Employee</a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+    /* ===== Page Header ===== */
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+    .page-header h1 {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.8rem;
+        letter-spacing: -0.02em;
+        background: linear-gradient(120deg, #fff 30%, var(--teal) 80%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        margin: 0;
+    }
+    .page-header .subtitle {
+        color: var(--text-mid);
+        font-size: 0.95rem;
+        margin-top: 0.25rem;
+        max-width: 600px;
+    }
+    .page-actions {
+        display: flex;
+        gap: 0.75rem;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+    .search-box {
+        position: relative;
+        min-width: 240px;
+    }
+    .search-icon {
+        position: absolute;
+        left: 0.75rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-low);
+        pointer-events: none;
+    }
+    .search-box input {
+        width: 100%;
+        padding: 0.6rem 0.75rem 0.6rem 2.25rem;
+        background: var(--glass);
+        border: 1px solid var(--border-hair);
+        border-radius: 999px;
+        color: var(--text-hi);
+        font-size: 0.9rem;
+        transition: all 0.2s;
+    }
+    .search-box input::placeholder {
+        color: var(--text-low);
+    }
+    .search-box input:focus {
+        outline: none;
+        border-color: var(--teal);
+        box-shadow: 0 0 0 3px rgba(45,212,191,0.15);
+    }
+
+    /* ===== Table Card ===== */
+    .table-card {
+        padding: 0;
+        overflow: hidden;
+    }
+    .table-header-section {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.5rem 2rem;
+        border-bottom: 1px solid var(--border-hair);
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+    .table-title {
+        font-family: var(--font-display);
+        font-weight: 600;
+        font-size: 1.1rem;
+        color: var(--text-hi);
+        margin: 0;
+    }
+    .table-filters {
+        display: flex;
+        gap: 0.5rem;
+    }
+    .filter-btn {
+        padding: 0.3rem 0.9rem;
+        border: 1px solid var(--border-hair);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--text-mid);
+        font-size: 0.8rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .filter-btn:hover {
+        background: var(--glass-strong);
+        color: var(--text-hi);
+    }
+    .filter-btn.active {
+        background: var(--indigo-soft);
+        border-color: var(--indigo);
+        color: var(--indigo);
+    }
+
+    /* ===== Table ===== */
+    .table-scroll-wrapper {
+        overflow-x: auto;
+    }
+    .modern-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+        color: var(--text-mid);
+    }
+    .modern-table th {
+        text-align: left;
+        padding: 1rem 1.5rem;
+        font-weight: 600;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: var(--text-low);
+        border-bottom: 1px solid var(--border-hair);
+        background: rgba(255,255,255,0.02);
+    }
+    .modern-table td {
+        padding: 1rem 1.5rem;
+        border-bottom: 1px solid var(--border-hair);
+        vertical-align: middle;
+    }
+    .modern-table tr:hover td {
+        background: rgba(255,255,255,0.03);
+    }
+
+    .employee-name-cell {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+    .employee-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--indigo), var(--teal));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 0.9rem;
+        color: #0A0D14;
+        flex-shrink: 0;
+    }
+    .employee-name {
+        font-weight: 600;
+        color: var(--text-hi);
+    }
+    .employee-id {
+        font-size: 0.75rem;
+        color: var(--text-low);
+    }
+
+    .email-cell {
+        color: var(--text-mid);
+    }
+    .department-badge {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        border-radius: 999px;
+        background: var(--indigo-soft);
+        color: var(--indigo);
+        font-size: 0.8rem;
+        font-weight: 500;
+        border: 1px solid rgba(99,102,241,0.2);
+    }
+    .salary-cell {
+        font-weight: 600;
+        color: var(--teal);
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+    }
+    .action-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        padding: 0.3rem 0.75rem;
+        border-radius: 999px;
+        border: 1px solid var(--border-hair);
+        background: var(--glass);
+        color: var(--text-mid);
+        font-size: 0.8rem;
+        font-weight: 500;
+        text-decoration: none;
+        transition: all 0.2s;
+    }
+    .action-btn:hover {
+        background: var(--glass-strong);
+        color: var(--text-hi);
+        transform: translateY(-1px);
+    }
+    .btn-edit:hover {
+        border-color: var(--indigo);
+        color: var(--indigo);
+    }
+    .btn-delete:hover {
+        border-color: rgba(239,68,68,0.5);
+        color: #fca5a5;
+    }
+
+    /* ===== Empty state ===== */
+    .empty-state {
+        padding: 3rem 1rem;
+        text-align: center;
+    }
+    .empty-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+    }
+    .empty-icon {
+        font-size: 3rem;
+        opacity: 0.5;
+    }
+    .empty-content h3 {
+        font-family: var(--font-display);
+        font-weight: 600;
+        color: var(--text-hi);
+        margin: 0;
+    }
+    .empty-content p {
+        color: var(--text-mid);
+        margin: 0;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+        .page-header {
+            flex-direction: column;
+            align-items: stretch;
+        }
+        .page-actions {
+            flex-direction: column;
+        }
+        .search-box {
+            min-width: auto;
+        }
+        .search-box input {
+            width: 100%;
+        }
+        .table-header-section {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        .action-buttons {
+            flex-direction: column;
+            width: 100%;
+        }
+        .action-btn {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+    @media (max-width: 480px) {
+        .modern-table th,
+        .modern-table td {
+            padding: 0.75rem 1rem;
+            font-size: 0.8rem;
+        }
+        .employee-avatar {
+            width: 32px;
+            height: 32px;
+            font-size: 0.8rem;
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const searchInput = document.getElementById('searchInput');
+        if (searchInput) {
+            searchInput.addEventListener('input', function(e) {
+                const term = e.target.value.toLowerCase();
+                document.querySelectorAll('.table-row').forEach(row => {
+                    const name = row.getAttribute('data-employee');
+                    row.style.display = (name && name.includes(term)) ? '' : 'none';
+                });
+            });
+        }
+    });
+</script>
+
+{% endblock %}

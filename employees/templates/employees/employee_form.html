@@ -1,0 +1,353 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Add Employee — AmigosEMS{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<div class="page-header">
+    <div>
+        <h1>Add New Employee</h1>
+        <p class="subtitle">Fill in the details to create a new employee record</p>
+    </div>
+    <div class="page-actions">
+        <span class="status-badge">
+            <span class="status-dot"></span>
+            Active Form
+        </span>
+    </div>
+</div>
+
+<!-- Form Card -->
+<div class="glass-form-card">
+    <form method="post" class="modern-form">
+        {% csrf_token %}
+
+        <div class="form-grid">
+            {% for field in form %}
+            <div class="form-field">
+                <label class="form-label">
+                    {{ field.label }}
+                    {% if field.field.required %}
+                    <span class="required-asterisk">*</span>
+                    {% endif %}
+                </label>
+                <div class="input-group">
+                    {{ field }}
+                </div>
+                {% if field.errors %}
+                <div class="field-error">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                        <path d="M7 13A6 6 0 1 0 7 1a6 6 0 0 0 0 12zM7 4v3m0 3h.01" stroke="#ef4444" stroke-width="1.5"/>
+                    </svg>
+                    {{ field.errors.0 }}
+                </div>
+                {% endif %}
+                {% if field.help_text %}
+                <div class="help-text">{{ field.help_text }}</div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="form-actions">
+            <a href="{% url 'employees:employee_list' %}" class="btn btn-outline">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M10 12L6 8l4-4" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                Cancel
+            </a>
+            <button type="submit" class="btn btn-primary">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M13.333 4L6 11.333 2.667 8" stroke="#000000" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                Save Employee
+            </button>
+        </div>
+    </form>
+</div>
+
+<!-- Helper Info -->
+<div class="info-grid">
+    <div class="info-item">
+        <span class="info-icon">ⓘ</span>
+        <div>
+            <strong>Required Fields</strong>
+            <p>Fields marked with <span class="required-asterisk">*</span> are mandatory</p>
+        </div>
+    </div>
+    <div class="info-item">
+        <span class="info-icon">💾</span>
+        <div>
+            <strong>Auto-Save</strong>
+            <p>Your progress is automatically saved</p>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* ===== Page Header ===== */
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+    .page-header h1 {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.8rem;
+        letter-spacing: -0.02em;
+        background: linear-gradient(120deg, #ffffff 30%, var(--teal) 80%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        margin: 0;
+    }
+    .page-header .subtitle {
+        color: #ffffff; /* pure white */
+        font-size: 0.95rem;
+        margin-top: 0.25rem;
+        max-width: 600px;
+        opacity: 1;
+    }
+    .status-badge {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.4rem 1rem;
+        background: var(--glass-strong);
+        border: 1px solid var(--border-hair);
+        border-radius: 999px;
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: #ffffff; /* pure white */
+        white-space: nowrap;
+    }
+    .status-dot {
+        width: 8px;
+        height: 8px;
+        background: var(--teal);
+        border-radius: 50%;
+        display: inline-block;
+        animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.5; transform: scale(0.9); }
+    }
+
+    /* ===== Form Card (glass) ===== */
+    .glass-form-card {
+        background: var(--glass);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid var(--border-hair);
+        border-radius: var(--radius-lg);
+        padding: 2.5rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 20px 50px rgba(0,0,0,.35);
+    }
+
+    /* ===== Form Grid ===== */
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+    .form-field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+    }
+    .form-label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #ffffff; /* pure white */
+        letter-spacing: 0.3px;
+        text-transform: uppercase;
+        opacity: 1;
+    }
+    .required-asterisk {
+        color: #ef4444;
+        margin-left: 0.2rem;
+    }
+
+    /* Inputs */
+    .input-group input,
+    .input-group select,
+    .input-group textarea {
+        width: 100%;
+        padding: 0.7rem 1rem;
+        background: var(--glass-strong);
+        border: 1px solid var(--border-hair);
+        border-radius: var(--radius-sm);
+        color: #ffffff; /* pure white */
+        font-size: 0.95rem;
+        font-family: var(--font-body);
+        transition: border-color 0.2s;
+        opacity: 1;
+    }
+    .input-group input:focus,
+    .input-group select:focus,
+    .input-group textarea:focus {
+        outline: none;
+        border-color: var(--teal);
+        box-shadow: 0 0 0 3px rgba(45,212,191,0.15);
+    }
+    .input-group input::placeholder,
+    .input-group textarea::placeholder {
+        color: rgba(255,255,255,0.6); /* lighter but still readable */
+    }
+    .input-group textarea {
+        min-height: 100px;
+        resize: vertical;
+    }
+    .input-group select {
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23ffffff' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 1rem center;
+        color: #ffffff;
+    }
+    .input-group select option {
+        background: var(--base-1);
+        color: #ffffff;
+    }
+
+    /* ===== Field Errors ===== */
+    .field-error {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-size: 0.8rem;
+        color: #fca5a5;
+        padding: 0.3rem 0.6rem;
+        background: rgba(239,68,68,0.1);
+        border-radius: 6px;
+        border-left: 3px solid #ef4444;
+    }
+    .help-text {
+        font-size: 0.75rem;
+        color: #ffffff; /* pure white */
+        opacity: 0.7;
+        margin-top: 0.1rem;
+    }
+
+    /* ===== Form Actions ===== */
+    .form-actions {
+        display: flex;
+        gap: 1rem;
+        justify-content: flex-end;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--border-hair);
+        flex-wrap: wrap;
+    }
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.6rem 1.5rem;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        border: 1px solid var(--border-hair);
+        background: var(--glass);
+        color: #ffffff; /* pure white */
+        transition: all 0.2s;
+        text-decoration: none;
+        cursor: pointer;
+    }
+    .btn:hover {
+        background: var(--glass-strong);
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+        color: #ffffff;
+    }
+    .btn-primary {
+        background: var(--indigo);
+        border-color: var(--indigo);
+        color: #000000; /* pure black on primary button */
+    }
+    .btn-primary:hover {
+        background: #4f52e3;
+        border-color: #4f52e3;
+        color: #000000;
+    }
+    .btn-outline {
+        background: transparent;
+        border-color: var(--border-hair);
+        color: #ffffff;
+    }
+    .btn-outline:hover {
+        background: var(--glass-strong);
+        border-color: rgba(255,255,255,0.2);
+        color: #ffffff;
+    }
+
+    /* ===== Info Grid ===== */
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1rem;
+    }
+    .info-item {
+        display: flex;
+        gap: 0.8rem;
+        padding: 1rem 1.2rem;
+        background: var(--glass);
+        backdrop-filter: blur(12px);
+        border: 1px solid var(--border-hair);
+        border-radius: var(--radius-sm);
+        align-items: flex-start;
+    }
+    .info-icon {
+        font-size: 1.2rem;
+        opacity: 0.8;
+        color: #ffffff;
+    }
+    .info-item strong {
+        color: #ffffff; /* pure white */
+        font-size: 0.9rem;
+        opacity: 1;
+    }
+    .info-item p {
+        color: #ffffff; /* pure white */
+        font-size: 0.85rem;
+        margin: 0.1rem 0 0;
+        opacity: 0.8;
+    }
+    .info-item .required-asterisk {
+        color: #ef4444;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+        .glass-form-card {
+            padding: 1.5rem;
+        }
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+        .form-actions {
+            flex-direction: column-reverse;
+        }
+        .btn {
+            width: 100%;
+            justify-content: center;
+        }
+        .page-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        .info-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+{% endblock %}

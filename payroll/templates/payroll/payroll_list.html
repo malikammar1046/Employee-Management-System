@@ -1,0 +1,335 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Payroll — AmigosEMS{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<div class="page-header">
+    <div>
+        <h1>Payroll Management</h1>
+        <p class="subtitle">Monthly salary overview for all employees</p>
+    </div>
+    <div class="page-actions">
+        <a href="{% url 'payroll_generate' %}" class="btn btn-primary">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                <path d="M9 3.75v10.5M3.75 9h10.5" stroke="#000000" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            Generate Payroll
+        </a>
+    </div>
+</div>
+
+<!-- Payroll Table -->
+<div class="glass-card table-card">
+    <div class="table-header-section">
+        <div>
+            <h3 class="table-title">Payroll Records</h3>
+            <p class="table-subtitle">
+                <span id="record-count">{{ records|length }}</span> record{{ records|pluralize }} found
+            </p>
+        </div>
+    </div>
+
+    <div class="table-scroll-wrapper">
+        <table class="modern-table">
+            <thead>
+                <tr>
+                    <th>Employee</th>
+                    <th>Month</th>
+                    <th>Year</th>
+                    <th>Basic Salary</th>
+                    <th>Deductions</th>
+                    <th>Net Salary</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in records %}
+                <tr class="table-row">
+                    <td>
+                        <div class="employee-name-cell">
+                            <div class="employee-avatar">{{ p.employee.name|first|upper }}</div>
+                            <div>
+                                <div class="employee-name">{{ p.employee.name }}</div>
+                                <div class="employee-dept">{{ p.employee.department|default:"No Department" }}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td><span class="month-badge">{{ p.month }}</span></td>
+                    <td><span class="year-badge">{{ p.year }}</span></td>
+                    <td class="salary-amount">{{ p.basic_salary }}</td>
+                    <td class="deduction-amount">-{{ p.deductions }}</td>
+                    <td class="net-salary">{{ p.net_salary }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="empty-state">
+                        <div class="empty-content">
+                            <div class="empty-icon">📄</div>
+                            <h3>No payroll records found</h3>
+                            <p>Generate payroll to get started.</p>
+                            <a href="{% url 'payroll_generate' %}" class="btn btn-primary">Generate Payroll</a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+    /* ===== Page Header ===== */
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+    .page-header h1 {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.8rem;
+        letter-spacing: -0.02em;
+        background: linear-gradient(120deg, #ffffff 30%, var(--teal) 80%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        margin: 0;
+    }
+    .page-header .subtitle {
+        color: #ffffff;
+        font-size: 0.95rem;
+        margin-top: 0.25rem;
+        max-width: 600px;
+        opacity: 1;
+    }
+    .page-actions {
+        display: flex;
+        gap: 0.75rem;
+        align-items: center;
+    }
+
+    /* ===== Buttons ===== */
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.6rem 1.5rem;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        border: 1px solid var(--border-hair);
+        background: var(--glass);
+        color: #ffffff;
+        transition: all 0.2s;
+        text-decoration: none;
+        cursor: pointer;
+    }
+    .btn:hover {
+        background: var(--glass-strong);
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+        color: #ffffff;
+    }
+    .btn-primary {
+        background: var(--indigo);
+        border-color: var(--indigo);
+        color: #000000;
+    }
+    .btn-primary:hover {
+        background: #4f52e3;
+        border-color: #4f52e3;
+        color: #000000;
+    }
+
+    /* ===== Table Card ===== */
+    .table-card {
+        padding: 0;
+        overflow: hidden;
+        background: var(--glass);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid var(--border-hair);
+        border-radius: var(--radius-lg);
+        box-shadow: 0 20px 50px rgba(0,0,0,.35);
+    }
+
+    .table-header-section {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.5rem 2rem;
+        border-bottom: 1px solid var(--border-hair);
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+    .table-title {
+        font-family: var(--font-display);
+        font-weight: 600;
+        font-size: 1.1rem;
+        color: #ffffff;
+        margin: 0;
+    }
+    .table-subtitle {
+        color: #ffffff;
+        font-size: 0.85rem;
+        opacity: 0.8;
+        margin: 0.2rem 0 0;
+    }
+
+    .table-scroll-wrapper {
+        overflow-x: auto;
+    }
+    .table-scroll-wrapper::-webkit-scrollbar {
+        height: 8px;
+    }
+    .table-scroll-wrapper::-webkit-scrollbar-track {
+        background: rgba(255,255,255,0.05);
+    }
+    .table-scroll-wrapper::-webkit-scrollbar-thumb {
+        background: rgba(255,255,255,0.2);
+        border-radius: 4px;
+    }
+
+    /* ===== Modern Table ===== */
+    .modern-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+        color: #ffffff;
+    }
+    .modern-table th {
+        text-align: left;
+        padding: 1rem 1.5rem;
+        font-weight: 600;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: #ffffff;
+        border-bottom: 1px solid var(--border-hair);
+        background: rgba(255,255,255,0.04);
+    }
+    .modern-table td {
+        padding: 1rem 1.5rem;
+        border-bottom: 1px solid var(--border-hair);
+        vertical-align: middle;
+        color: #ffffff;
+    }
+    .modern-table tr:hover td {
+        background: rgba(255,255,255,0.04);
+    }
+
+    .employee-name-cell {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+    .employee-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--indigo), var(--teal));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 0.9rem;
+        color: #0A0D14;
+        flex-shrink: 0;
+    }
+    .employee-name {
+        font-weight: 600;
+        color: #ffffff;
+    }
+    .employee-dept {
+        font-size: 0.8rem;
+        color: rgba(255,255,255,0.7);
+    }
+
+    .month-badge,
+    .year-badge {
+        display: inline-block;
+        padding: 0.2rem 0.7rem;
+        background: rgba(255,255,255,0.08);
+        border-radius: 999px;
+        font-size: 0.8rem;
+        color: #ffffff;
+    }
+    .salary-amount {
+        color: #ffffff;
+        font-weight: 500;
+    }
+    .deduction-amount {
+        color: #fca5a5;
+        font-weight: 500;
+    }
+    .net-salary {
+        color: #34d399;
+        font-weight: 700;
+    }
+
+    /* ===== Empty State ===== */
+    .empty-state {
+        padding: 3rem 1rem;
+        text-align: center;
+    }
+    .empty-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+    }
+    .empty-icon {
+        font-size: 3rem;
+        opacity: 0.5;
+        color: #ffffff;
+    }
+    .empty-content h3 {
+        font-family: var(--font-display);
+        font-weight: 600;
+        color: #ffffff;
+        margin: 0;
+    }
+    .empty-content p {
+        color: rgba(255,255,255,0.8);
+        margin: 0;
+    }
+    .empty-content .btn {
+        margin-top: 0.5rem;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+        .page-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        .page-actions {
+            width: 100%;
+        }
+        .btn {
+            width: 100%;
+            justify-content: center;
+        }
+        .table-header-section {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        .modern-table th,
+        .modern-table td {
+            padding: 0.75rem 1rem;
+            font-size: 0.85rem;
+        }
+        .employee-avatar {
+            width: 32px;
+            height: 32px;
+            font-size: 0.8rem;
+        }
+    }
+</style>
+
+{% endblock %}
